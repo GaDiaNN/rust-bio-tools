@@ -1,0 +1,26 @@
+{
+  "parent": {
+    "path": "bug_development@latest"
+  },
+  "params": {
+    "envVariables": {
+      "DEFAULT_TRACKER": "github",
+      "AI_AGENT_PROVIDER": "claude-code",
+      "CLAUDE_CODE_MAX_TURNS": "100",
+      "CLAUDE_CODE_ALLOWED_TOOLS": "Bash(git *),Bash(gh *),Bash(cargo *),Bash(gcc *),Bash(g++ *),Bash(cc *),Bash(make *),Bash(python3 *),Bash(env *),Bash(gcc-12 *),Bash(g++-12 *),Bash(ls *),Bash(cat *),Bash(head *),Bash(tail *),Bash(wc *),Bash(which *),Bash(echo *),Bash(diff *),Bash(base64 *),WebFetch(domain:crates.io),WebFetch(domain:docs.rs),WebFetch(domain:github.com),WebSearch,Edit(./**),Read,Glob,Grep",
+      "CLAUDE_CODE_DISALLOWED_TOOLS": "ScheduleWakeup,Monitor,Read(~/.secrets/**),Read(~/.config/gh/**),Read(~/.claude/**)"
+    },
+    "inputJql": "",
+    "cliPromptsByTracker": {
+      "github": [
+        "pack:instructions/common/github_comment_format.md"
+      ]
+    },
+    "customParams": {
+      "targetRepository": {
+        "workingDir": ".",
+        "baseBranch": "master"
+      }
+    }
+  }
+}
